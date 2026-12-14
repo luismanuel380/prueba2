@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="Escudo de la Cofradía del Rosario de la Aurora">
+  <defs>
+    <linearGradient id="dawnGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#C96A38"/>
+      <stop offset="55%" stop-color="#E5A93B"/>
+      <stop offset="100%" stop-color="#FFF3D1"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1C355E"/>
+      <stop offset="100%" stop-color="#0F1E36"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C252"/>
+      <stop offset="50%" stop-color="#C8962E"/>
+      <stop offset="100%" stop-color="#9A6E18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Rosary Chain -->
+  <ellipse cx="120" cy="145" rx="104" ry="120" fill="none" stroke="#C8962E" stroke-width="2" stroke-dasharray="1.5 9.5" stroke-linecap="round"/>
+  <ellipse cx="120" cy="145" rx="104" ry="120" fill="none" stroke="#8C6214" stroke-width="1" opacity="0.5"/>
+
+  <!-- Ornamental Baroque Cartouche -->
+  <path d="M120 34 C172 34, 210 80, 210 144 C210 208, 172 252, 120 258 C68 252, 30 208, 30 144 C30 80, 68 34, 120 34 Z" fill="url(#goldGrad)"/>
+  <path d="M120 42 C166 42, 200 84, 200 144 C200 204, 166 244, 120 250 C74 244, 40 204, 40 144 C40 84, 74 42, 120 42 Z" fill="url(#navyGrad)"/>
+
+  <!-- Dawn Horizon & Sunbeams -->
+  <clipPath id="shieldClip">
+    <path d="M120 44 C164 44, 198 85, 198 144 C198 202, 164 242, 120 248 C76 242, 42 202, 42 144 C42 85, 76 44, 120 44 Z"/>
+  </clipPath>
+  <g clip-path="url(#shieldClip)">
+    <rect x="40" y="168" width="160" height="85" fill="url(#dawnGrad)" opacity="0.28"/>
+    <circle cx="120" cy="184" r="46" fill="url(#dawnGrad)" opacity="0.45"/>
+    <!-- Sun rays -->
+    <g stroke="#E8C252" stroke-width="1.5" opacity="0.45">
+      <line x1="120" y1="184" x2="120" y2="55"/>
+      <line x1="120" y1="184" x2="62" y2="75"/>
+      <line x1="120" y1="184" x2="178" y2="75"/>
+      <line x1="120" y1="184" x2="45" y2="125"/>
+      <line x1="120" y1="184" x2="195" y2="125"/>
+    </g>
+    <path d="M40 184 Q120 172 200 184 L200 255 L40 255 Z" fill="#10213D" opacity="0.88"/>
+  </g>
+
+  <!-- Royal Marian Crown at Top -->
+  <g transform="translate(120, 22)">
+    <path d="M-26 14 L-32 -2 L-14 6 L0 -8 L14 6 L32 -2 L26 14 Z" fill="url(#goldGrad)" stroke="#7A540E" stroke-width="1"/>
+    <rect x="-26" y="13" width="52" height="5" rx="2" fill="#E8C252" stroke="#7A540E" stroke-width="1"/>
+    <line x1="0" y1="-17" x2="0" y2="-8" stroke="#E8C252" stroke-width="2.2"/>
+    <line x1="-4" y1="-13" x2="4" y2="-13" stroke="#E8C252" stroke-width="2.2"/>
+  </g>
+
+  <!-- Twelve Stars Arc -->
+  <g fill="#F4D573">
+    <circle cx="120" cy="60" r="2.3"/>
+    <circle cx="96" cy="65" r="2"/>
+    <circle cx="144" cy="65" r="2"/>
+    <circle cx="75" cy="79" r="2"/>
+    <circle cx="165" cy="79" r="2"/>
+    <circle cx="60" cy="100" r="2"/>
+    <circle cx="180" cy="100" r="2"/>
+  </g>
+
+  <!-- Intertwined Ave Maria Monogram (A + M) -->
+  <g fill="none" stroke="url(#goldGrad)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- M -->
+    <path d="M76 172 L86 104 L120 144 L154 104 L164 172" stroke-width="7"/>
+    <!-- A -->
+    <path d="M90 172 L120 94 L150 172" stroke-width="5.5"/>
+    <line x1="100" y1="148" x2="140" y2="148" stroke-width="4.5"/>
+  </g>
+
+  <!-- Bottom Motto Banner -->
+  <path d="M56 202 Q120 214 184 202 L178 222 Q120 233 62 222 Z" fill="url(#goldGrad)" stroke="#7A540E" stroke-width="1"/>
+  <text x="120" y="216" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="bold" letter-spacing="1.5" fill="#142644">ROSARIO DE LA AURORA</text>
+
+  <!-- Rosary Cross Pendant at Base -->
+  <g transform="translate(120, 267)" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round">
+    <line x1="0" y1="-8" x2="0" y2="9"/>
+    <line x1="-6" y1="-2" x2="6" y2="-2"/>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+========================================================================
+WEB DE LA COFRADÍA DEL ROSARIO DE LA AURORA (CARPETA WEBrosaurora2)
+========================================================================
+
+1. ESTRUCTURA DE ARCHIVOS Y SUBCARPETAS
+------------------------------------------------------------------------
+WEBrosaurora2/
+  ├── index.html               -> Página principal (haz doble clic para abrir)
+  ├── LEEME.txt                -> Esta guía de uso y personalización
+  ├── css/
+  │   └── estilos.css          -> Diseño adaptable (móvil, tablet y PC)
+  ├── js/
+  │   ├── datos.js             -> Textos, horarios, coplas, junta y contacto
+  │   └── app.js               -> Lógica interactiva (misterios, contador, filtros)
+  └── img/
+      ├── cabecera-aurora.jpg  -> Imagen principal de portada al amanecer
+      └── escudo-aurora.svg    -> Emblema vectorial de la Cofradía
+
+2. CÓMO ABRIR LA WEB EN TU ORDENADOR
+------------------------------------------------------------------------
+1. Descarga la carpeta completa 'WEBrosaurora2' desde Google Drive (manteniendo
+   las subcarpetas 'css', 'js' e 'img' junto a 'index.html').
+2. Si se descarga comprimida en .zip, descomprímela primero.
+3. Haz doble clic sobre 'index.html' para abrirla en Chrome, Edge o Firefox.
+   No necesita servidor ni conexión a internet para funcionar.
+
+3. CÓMO PERSONALIZAR LOS DATOS, HORARIOS, FOTOS Y COPLAS
+------------------------------------------------------------------------
+- Para cambiar el nombre de la Cofradía, correo, teléfono, sede, cargos de la
+  Junta de Gobierno, convocatorias, itinerarios o añadir nuevas coplas:
+  abre 'js/datos.js' con el Bloc de notas (o cualquier editor de texto) y
+  edita los textos entre comillas.
+- Para cambiar la fotografía principal por una propia de vuestra Virgen o
+  procesión: guarda tu foto en la subcarpeta 'img/' con el nombre
+  'cabecera-aurora.jpg' (o añade más fotos en 'img/' y regístralas en el
+  apartado 'galeria' de 'js/datos.js').
+========================================================================

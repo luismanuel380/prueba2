@@ -1,0 +1,1062 @@
+/* ==========================================================================
+   COFRADÍA Y HERMANDAD DEL ROSARIO DE LA AURORA
+   Hoja de estilos principal (Responsive: Móvil, Tablet y Escritorio)
+   Paleta: Azul Mariano (#142644), Oro Litúrgico (#C8962E), Alba (#C96A38)
+   ========================================================================== */
+
+:root {
+  --azul-marino: #142644;
+  --azul-profundo: #0e1b31;
+  --azul-medio: #213d6b;
+  --oro: #c8962e;
+  --oro-claro: #e7c36b;
+  --oro-suave: #f7eed6;
+  --alba: #c96a38;
+  --alba-suave: #fdf1ea;
+  --crema: #faf7f0;
+  --blanco: #ffffff;
+  --texto: #222733;
+  --texto-suave: #566074;
+  --borde: #e4dccb;
+  --sombra: 0 10px 28px rgba(20, 38, 68, 0.08);
+  --sombra-hover: 0 16px 36px rgba(20, 38, 68, 0.14);
+  --radio: 14px;
+  --fuente-titulo: Georgia, "Times New Roman", Times, serif;
+  --fuente-cuerpo: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  color: var(--texto);
+  background-color: var(--crema);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Modo Lectura al Amanecer (Letra Grande para rezar en procesión) */
+body.modo-alba {
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+body.modo-alba .letra-canto,
+body.modo-alba .oracion-texto {
+  font-size: 1.15rem;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--azul-medio);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Barra superior institucional */
+.barra-superior {
+  background-color: var(--azul-profundo);
+  color: #e6ecf5;
+  font-size: 0.85rem;
+  border-bottom: 1px solid rgba(200, 150, 46, 0.35);
+}
+
+.barra-superior-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0.5rem 1.25rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.barra-superior span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-modo-alba {
+  background: rgba(200, 150, 46, 0.2);
+  color: var(--oro-claro);
+  border: 1px solid rgba(200, 150, 46, 0.5);
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-modo-alba:hover,
+.btn-modo-alba[aria-pressed="true"] {
+  background: var(--oro);
+  color: var(--azul-profundo);
+}
+
+/* Cabecera y Navegación */
+.cabecera {
+  background-color: var(--azul-marino);
+  color: var(--blanco);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 18px rgba(10, 20, 38, 0.22);
+}
+
+.cabecera-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--blanco);
+  text-decoration: none;
+}
+
+.marca:hover {
+  text-decoration: none;
+}
+
+.marca-escudo {
+  width: 52px;
+  height: 60px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+.marca-texto h1 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--blanco);
+  letter-spacing: 0.01em;
+}
+
+.marca-texto p {
+  font-size: 0.8rem;
+  color: var(--oro-claro);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 0.15rem;
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--blanco);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.nav-principal ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-principal a {
+  display: block;
+  color: #f1f4fa;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-principal a:hover {
+  background-color: rgba(200, 150, 46, 0.2);
+  color: var(--oro-claro);
+  text-decoration: none;
+}
+
+/* Hero Banner */
+.hero {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  background-color: var(--azul-profundo);
+  background-image: linear-gradient(
+      105deg,
+      rgba(14, 27, 49, 0.9) 0%,
+      rgba(20, 38, 68, 0.72) 52%,
+      rgba(201, 106, 56, 0.38) 100%
+    ),
+    url("../img/cabecera-aurora.jpg");
+  background-size: cover;
+  background-position: center 35%;
+  color: var(--blanco);
+  padding: 4.5rem 0 5.5rem;
+}
+
+.hero-contenido {
+  max-width: 720px;
+}
+
+.hero-etiqueta {
+  display: inline-block;
+  background: rgba(200, 150, 46, 0.22);
+  border: 1px solid var(--oro-claro);
+  color: var(--oro-claro);
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.hero h2 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.hero p {
+  font-size: 1.12rem;
+  color: #f3f5fa;
+  margin-bottom: 1.75rem;
+  max-width: 620px;
+}
+
+.hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.4rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.btn-oro {
+  background-color: var(--oro);
+  color: var(--azul-profundo);
+  box-shadow: 0 6px 18px rgba(200, 150, 46, 0.35);
+}
+
+.btn-oro:hover {
+  background-color: var(--oro-claro);
+}
+
+.btn-borde {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.7);
+  color: var(--blanco);
+}
+
+.btn-borde:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.btn-azul {
+  background-color: var(--azul-marino);
+  color: var(--blanco);
+}
+
+.btn-azul:hover {
+  background-color: var(--azul-medio);
+}
+
+/* Cinta de Acceso Rápido bajo Hero */
+.cinta-rapida {
+  margin-top: -2.75rem;
+  position: relative;
+  z-index: 10;
+  margin-bottom: 2.5rem;
+}
+
+.grid-cinta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.tarjeta-cinta {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  padding: 1.35rem 1.5rem;
+  box-shadow: var(--sombra);
+  border-top: 4px solid var(--oro);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tarjeta-cinta.destacada-alba {
+  border-top-color: var(--alba);
+}
+
+.tarjeta-cinta .etiqueta-mini {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: var(--alba);
+  margin-bottom: 0.3rem;
+}
+
+.tarjeta-cinta h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.18rem;
+  color: var(--azul-marino);
+  margin-bottom: 0.4rem;
+}
+
+.tarjeta-cinta p {
+  font-size: 0.93rem;
+  color: var(--texto-suave);
+}
+
+/* Secciones Generales */
+.seccion {
+  padding: 3.75rem 0;
+}
+
+.seccion-clara {
+  background-color: var(--blanco);
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+}
+
+.seccion-azul {
+  background-color: var(--azul-marino);
+  color: var(--blanco);
+}
+
+.encabezado-seccion {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 2.5rem;
+}
+
+.encabezado-seccion .subtitulo-sec {
+  display: inline-block;
+  color: var(--alba);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.seccion-azul .encabezado-seccion .subtitulo-sec {
+  color: var(--oro-claro);
+}
+
+.encabezado-seccion h2 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  color: var(--azul-marino);
+  margin-bottom: 0.65rem;
+}
+
+.seccion-azul .encabezado-seccion h2 {
+  color: var(--blanco);
+}
+
+.encabezado-seccion p {
+  color: var(--texto-suave);
+  font-size: 1.02rem;
+}
+
+.seccion-azul .encabezado-seccion p {
+  color: #dce4f2;
+}
+
+.separador-oro {
+  width: 64px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--alba), var(--oro));
+  margin: 0.85rem auto 0;
+  border-radius: 99px;
+}
+
+/* Convocatorias y Cultos */
+.grid-convocatorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.card-convocatoria {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.6rem;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-convocatoria:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+}
+
+.badge-fecha {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--oro-suave);
+  color: #7d580d;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 0.85rem;
+}
+
+.card-convocatoria h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.25rem;
+  color: var(--azul-marino);
+  margin-bottom: 0.5rem;
+}
+
+.card-convocatoria p {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.meta-convocatoria {
+  font-size: 0.88rem;
+  color: var(--azul-marino);
+  border-top: 1px solid var(--borde);
+  padding-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Guía del Santo Rosario y Misterios */
+.tabs-misterios {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.tab-misterio {
+  background: var(--crema);
+  border: 1px solid var(--borde);
+  color: var(--azul-marino);
+  padding: 0.65rem 1.15rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-misterio:hover {
+  border-color: var(--oro);
+}
+
+.tab-misterio.activo {
+  background: var(--azul-marino);
+  color: var(--blanco);
+  border-color: var(--azul-marino);
+  box-shadow: 0 6px 16px rgba(20, 38, 68, 0.2);
+}
+
+.panel-rosario {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.lista-misterios {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.item-misterio {
+  background: var(--crema);
+  border-left: 4px solid var(--oro);
+  border-radius: 10px;
+  padding: 1.15rem 1.35rem;
+}
+
+.item-misterio header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.item-misterio h4 {
+  font-family: var(--fuente-titulo);
+  color: var(--azul-marino);
+  font-size: 1.1rem;
+}
+
+.item-misterio span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--alba);
+}
+
+.item-misterio p {
+  font-size: 0.94rem;
+  color: var(--texto-suave);
+}
+
+/* Contador Interactivo de Decenas y Oraciones */
+.caja-oraciones {
+  background: var(--azul-marino);
+  color: var(--blanco);
+  border-radius: var(--radio);
+  padding: 1.65rem;
+  box-shadow: var(--sombra);
+}
+
+.caja-oraciones h3 {
+  font-family: var(--fuente-titulo);
+  color: var(--oro-claro);
+  font-size: 1.28rem;
+  margin-bottom: 0.5rem;
+}
+
+.contador-cuentas {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(200, 150, 46, 0.35);
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.cuentas-visuales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.75rem 0;
+}
+
+.cuenta {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--oro-claro);
+  background: transparent;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.cuenta.rezada {
+  background: var(--oro);
+  transform: scale(1.08);
+}
+
+.controles-rosario {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.oracion-acordeon {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+.oracion-acordeon summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--oro-claro);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.oracion-acordeon summary::-webkit-details-marker {
+  display: none;
+}
+
+.oracion-texto {
+  margin-top: 0.65rem;
+  font-size: 0.93rem;
+  color: #edf2fb;
+  font-style: italic;
+}
+
+/* Cancionero y Coplas de la Aurora */
+.barra-filtros-cantos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.filtros-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn-filtro {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  color: var(--azul-marino);
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-filtro.activo,
+.btn-filtro:hover {
+  background: var(--alba);
+  border-color: var(--alba);
+  color: var(--blanco);
+}
+
+.buscador-cantos {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  min-width: 250px;
+  font-size: 0.92rem;
+  background: var(--blanco);
+}
+
+.grid-cantos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.card-canto {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+}
+
+.card-canto-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.tag-origen {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--alba);
+  background: var(--alba-suave);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+}
+
+.card-canto h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.2rem;
+  color: var(--azul-marino);
+  margin-bottom: 0.65rem;
+}
+
+.estribillo-box {
+  background: var(--oro-suave);
+  border-left: 3px solid var(--oro);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  color: var(--azul-profundo);
+  margin-bottom: 0.85rem;
+}
+
+.letra-canto {
+  white-space: pre-line;
+  font-size: 0.94rem;
+  color: var(--texto);
+  line-height: 1.65;
+}
+
+/* Itinerarios y Templos */
+.grid-itinerarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.5rem;
+}
+
+.card-itinerario {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(200, 150, 46, 0.35);
+  border-radius: var(--radio);
+  padding: 1.6rem;
+}
+
+.card-itinerario h3 {
+  font-family: var(--fuente-titulo);
+  color: var(--oro-claro);
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.pasos-ruta {
+  list-style: none;
+  margin-top: 1rem;
+  border-left: 2px dashed rgba(231, 195, 107, 0.55);
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.pasos-ruta li {
+  position: relative;
+  font-size: 0.94rem;
+  color: #edf2fb;
+}
+
+.pasos-ruta li::before {
+  content: "";
+  position: absolute;
+  left: -1.52rem;
+  top: 0.42rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--oro-claro);
+}
+
+/* Historia y Tradición (España e Hispanoamérica) */
+.timeline-historia {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.hito-historia {
+  background: var(--crema);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+}
+
+.hito-anio {
+  font-family: var(--fuente-titulo);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--alba);
+  margin-bottom: 0.35rem;
+}
+
+.hito-historia h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.12rem;
+  color: var(--azul-marino);
+  margin-bottom: 0.5rem;
+}
+
+.hito-historia p {
+  font-size: 0.94rem;
+  color: var(--texto-suave);
+}
+
+/* Galería */
+.grid-galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.item-galeria {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.item-galeria img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.item-galeria-ilustracion {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #234273 0%, #101f3a 100%);
+  padding: 1.25rem;
+}
+
+.item-galeria-ilustracion img {
+  height: 175px;
+  width: auto;
+  object-fit: contain;
+}
+
+.item-galeria figcaption {
+  padding: 1.1rem 1.25rem;
+}
+
+.item-galeria figcaption h4 {
+  font-family: var(--fuente-titulo);
+  color: var(--azul-marino);
+  margin-bottom: 0.25rem;
+}
+
+.item-galeria figcaption p {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+/* Junta de Gobierno y Contacto */
+.grid-contacto {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.panel-info-cofradia,
+.formulario-cofradia {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.85rem;
+  box-shadow: var(--sombra);
+}
+
+.panel-info-cofradia h3,
+.formulario-cofradia h3 {
+  font-family: var(--fuente-titulo);
+  color: var(--azul-marino);
+  font-size: 1.3rem;
+  margin-bottom: 0.85rem;
+}
+
+.lista-datos {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.lista-datos li {
+  font-size: 0.95rem;
+}
+
+.tabla-junta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tabla-junta th,
+.tabla-junta td {
+  text-align: left;
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.tabla-junta th {
+  color: var(--azul-marino);
+  font-weight: 700;
+}
+
+.campo-form {
+  margin-bottom: 1rem;
+}
+
+.campo-form label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--azul-marino);
+  margin-bottom: 0.3rem;
+}
+
+.campo-form input,
+.campo-form select,
+.campo-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #cfc5b0;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: #fffdf9;
+}
+
+.campo-form input:focus,
+.campo-form select:focus,
+.campo-form textarea:focus {
+  outline: 2px solid var(--oro);
+  border-color: var(--oro);
+}
+
+.estado-envio {
+  margin-top: 0.85rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--azul-marino);
+}
+
+/* Pie de página */
+.pie {
+  background: var(--azul-profundo);
+  color: #cfd8e8;
+  padding: 3rem 0 1.75rem;
+  border-top: 4px solid var(--oro);
+}
+
+.pie-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.pie h4 {
+  font-family: var(--fuente-titulo);
+  color: var(--oro-claro);
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+}
+
+.pie ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pie a {
+  color: #dce4f2;
+  font-size: 0.92rem;
+}
+
+.pie-base {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: #9fb0cc;
+}
+
+/* Responsive Design */
+@media (max-width: 960px) {
+  .grid-cinta {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-rosario,
+  .grid-contacto,
+  .pie-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .nav-principal {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--azul-profundo);
+    padding: 1rem 1.25rem;
+    border-top: 1px solid rgba(200, 150, 46, 0.35);
+  }
+
+  .nav-principal.abierto {
+    display: block;
+  }
+
+  .nav-principal ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero {
+    min-height: 430px;
+    padding: 3.5rem 0 4.5rem;
+  }
+}

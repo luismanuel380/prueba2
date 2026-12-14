@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal oficial de la Cofradía y Hermandad del Rosario de la Aurora: convocatorias dominicales al amanecer, guía del Santo Rosario, coplas y cantos de los auroros, itinerarios e historia.">
+  <title>Cofradía del Rosario de la Aurora | Tradición Mariana al Amanecer</title>
+  <link rel="icon" type="image/svg+xml" href="img/escudo-aurora.svg">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Barra superior de avisos rápidos y accesibilidad -->
+  <div class="barra-superior">
+    <div class="barra-superior-inner">
+      <div>
+        <span>🕯️ <strong id="top-horario">Todos los domingos del año al amanecer (07:00 h)</strong></span>
+        <span style="margin-left: 1rem;">📍 <span id="top-ciudad">Valencia · España</span></span>
+      </div>
+      <button type="button" id="btn-modo-alba" class="btn-modo-alba" aria-pressed="false">
+        🌅 Modo Alba (Letra Grande)
+      </button>
+    </div>
+  </div>
+
+  <!-- Cabecera principal y menú de navegación -->
+  <header class="cabecera">
+    <div class="cabecera-inner">
+      <a href="#inicio" class="marca">
+        <img src="img/escudo-aurora.svg" alt="Escudo del Rosario de la Aurora" class="marca-escudo">
+        <div class="marca-texto">
+          <h1 id="brand-nombre">Cofradía del Rosario de la Aurora</h1>
+          <p id="brand-subtitulo">Tradición Mariana al Amanecer</p>
+        </div>
+      </a>
+
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+        ☰ Menú
+      </button>
+
+      <nav id="nav-principal" class="nav-principal" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#convocatorias">Convocatorias</a></li>
+          <li><a href="#rosario">Santo Rosario</a></li>
+          <li><a href="#cantos">Coplas y Cantos</a></li>
+          <li><a href="#itinerarios">Itinerarios</a></li>
+          <li><a href="#historia">Historia</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#contacto">Cofradía y Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Portada / Hero -->
+  <section id="inicio" class="hero">
+    <div class="contenedor">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta">Devoción Mariana · España e Hispanoamérica</span>
+        <h2 id="hero-titulo">Cofradía del Rosario de la Aurora</h2>
+        <p id="hero-lema">«Al despuntar el alba, te saludamos, Reina y Madre de Misericordia»</p>
+        <div class="hero-acciones">
+          <a href="#rosario" class="btn btn-oro">📿 Rezar el Rosario de Hoy</a>
+          <a href="#cantos" class="btn btn-borde">🎶 Coplas y Ave-Marías</a>
+          <a href="#itinerarios" class="btn btn-borde">🗺️ Horarios e Itinerarios</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cinta de tarjetas rápidas -->
+  <div class="cinta-rapida">
+    <div class="contenedor">
+      <div class="grid-cinta">
+        <div class="tarjeta-cinta destacada-alba">
+          <span class="etiqueta-mini">Próxima Salida</span>
+          <h3>Cita Dominical al Alba</h3>
+          <p id="cinta-horario">Todos los domingos del año al amanecer (07:00 h)</p>
+        </div>
+        <div class="tarjeta-cinta">
+          <span class="etiqueta-mini">Liturgia del Día</span>
+          <h3>Misterios de Hoy</h3>
+          <p id="cinta-misterios-hoy">Cargando misterios correspondientes al día...</p>
+        </div>
+        <div class="tarjeta-cinta">
+          <span class="etiqueta-mini">Legado Vivo</span>
+          <h3>Tradición Centenaria</h3>
+          <p id="cinta-fundacion">Tradición centenaria desde el siglo XV · Reorganizada en Valencia en 1886</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sección 1: Convocatorias y Cultos -->
+  <section id="convocatorias" class="seccion">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="subtitulo-sec">Tablón de la Hermandad</span>
+        <h2>Convocatorias y Cultos</h2>
+        <p>Calendario habitual de salidas de Aurora, fiestas principales y encuentros de oración abierta a todos los fieles.</p>
+        <div class="separador-oro"></div>
+      </div>
+      <div id="grid-convocatorias" class="grid-convocatorias"></div>
+    </div>
+  </section>
+
+  <!-- Sección 2: Guía del Santo Rosario y Misterios -->
+  <section id="rosario" class="seccion seccion-clara">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="subtitulo-sec">Guía de Oración en Procesión</span>
+        <h2>El Santo Rosario de la Aurora</h2>
+        <p>Selecciona los misterios correspondientes al día y utiliza el contador de decenas para seguir el rezo desde tu móvil durante el recorrido.</p>
+        <div class="separador-oro"></div>
+      </div>
+
+      <div class="tabs-misterios" role="tablist" aria-label="Grupos de misterios del Santo Rosario">
+        <button type="button" class="tab-misterio" data-grupo="gozosos" role="tab">Gozosos (Lun / Sáb)</button>
+        <button type="button" class="tab-misterio" data-grupo="dolorosos" role="tab">Dolorosos (Mar / Vie)</button>
+        <button type="button" class="tab-misterio" data-grupo="gloriosos" role="tab">Gloriosos (Mié / Dom)</button>
+        <button type="button" class="tab-misterio" data-grupo="luminosos" role="tab">Luminosos (Jueves)</button>
+      </div>
+
+      <h3 id="titulo-grupo-misterios" style="font-family: Georgia, serif; color: #142644; margin-bottom: 1.25rem;">
+        Misterios del Día
+      </h3>
+
+      <div class="panel-rosario">
+        <div id="lista-misterios" class="lista-misterios"></div>
+
+        <aside class="caja-oraciones">
+          <h3>📿 Contador de Decena</h3>
+          <p style="font-size: 0.9rem; color: #dce4f2;">
+            Lleva la cuenta de las diez Avemarías de cada misterio mientras caminas en procesión.
+          </p>
+
+          <div class="contador-cuentas">
+            <div id="texto-contador" style="font-weight: 700; font-size: 0.92rem; color: #e7c36b;">
+              Padrenuestro inicial
+            </div>
+            <div id="cuentas-visuales" class="cuentas-visuales" aria-label="Cuentas de la decena"></div>
+            <div class="controles-rosario">
+              <button type="button" id="btn-sumar-cuenta" class="btn btn-oro" style="padding: 0.5rem 1rem; font-size: 0.88rem;">
+                +1 Avemaría
+              </button>
+              <button type="button" id="btn-reiniciar-cuenta" class="btn btn-borde" style="padding: 0.5rem 0.9rem; font-size: 0.88rem;">
+                Nueva decena
+              </button>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 1.25rem;">Oraciones de la Aurora</h3>
+          <div id="contenedor-oraciones-basicas"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 3: Cancionero, Coplas Despertadoras y Ave-Marías -->
+  <section id="cantos" class="seccion">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="subtitulo-sec">Patrimonio Musical y Popular</span>
+        <h2>Coplas, Despertadores y Cantos de la Aurora</h2>
+        <p>Selección de cantos tradicionales de los auroros de España (Valencia, Murcia, Navarra, Andalucía) y alboradas marianas de Hispanoamérica.</p>
+        <div class="separador-oro"></div>
+      </div>
+
+      <div class="barra-filtros-cantos">
+        <div class="filtros-categorias">
+          <button type="button" class="btn-filtro activo" data-categoria="todos">Todos</button>
+          <button type="button" class="btn-filtro" data-categoria="despertadores">Despertadores</button>
+          <button type="button" class="btn-filtro" data-categoria="avemarias">Ave-Marías</button>
+          <button type="button" class="btn-filtro" data-categoria="gozos">Gozos y Salves</button>
+          <button type="button" class="btn-filtro" data-categoria="hispanoamerica">Hispanoamérica</button>
+        </div>
+
+        <input
+          type="search"
+          id="buscador-cantos"
+          class="buscador-cantos"
+          placeholder="Buscar por letra, estribillo u origen..."
+          aria-label="Buscar coplas y cantos"
+        >
+      </div>
+
+      <div id="grid-cantos" class="grid-cantos"></div>
+    </div>
+  </section>
+
+  <!-- Sección 4: Itinerarios y Horarios -->
+  <section id="itinerarios" class="seccion seccion-azul">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="subtitulo-sec">Caminar al Amanecer</span>
+        <h2>Horarios e Itinerarios</h2>
+        <p>Guía práctica para incorporarse al cortejo procesional con faroles, estandarte e imagen titular.</p>
+        <div class="separador-oro"></div>
+      </div>
+
+      <div id="grid-itinerarios" class="grid-itinerarios"></div>
+    </div>
+  </section>
+
+  <!-- Sección 5: Historia y Tradición -->
+  <section id="historia" class="seccion seccion-clara">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="subtitulo-sec">Raíces Centenarias</span>
+        <h2>Historia del Rosario de la Aurora</h2>
+        <p>Desde las primeras cofradías dominicas del siglo XV y los auroros españoles hasta su expansión en América.</p>
+        <div class="separador-oro"></div>
+      </div>
+
+      <div id="timeline-historia" class="timeline-historia"></div>
+    </div>
+  </section>
+
+  <!-- Sección 6: Galería -->
+  <section id="galeria" class="seccion">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="subtitulo-sec">Archivo Visual</span>
+        <h2>Estampas y Heráldica</h2>
+        <p>Imágenes representativas de nuestras salidas al alba y del escudo de la Cofradía (sustituibles por vuestras fotografías propias en la carpeta <code>img/</code>).</p>
+        <div class="separador-oro"></div>
+      </div>
+
+      <div id="grid-galeria" class="grid-galeria"></div>
+    </div>
+  </section>
+
+  <!-- Sección 7: La Cofradía, Junta de Gobierno y Contacto -->
+  <section id="contacto" class="seccion seccion-clara">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <span class="subtitulo-sec">Participa y Únete</span>
+        <h2>La Cofradía y Contacto</h2>
+        <p>Información institucional, Junta de Gobierno y formulario para solicitar alta como cofrade, intenciones de oración o información de salidas.</p>
+        <div class="separador-oro"></div>
+      </div>
+
+      <div class="grid-contacto">
+        <div class="panel-info-cofradia">
+          <h3>Datos de la Sede y Secretaría</h3>
+          <ul class="lista-datos">
+            <li><strong>Sede / Templo de Salida:</strong> <span id="contacto-sede"></span></li>
+            <li><strong>Horario de Salida:</strong> <span id="contacto-horario"></span></li>
+            <li><strong>Atención de Secretaría:</strong> <span id="contacto-secretaria"></span></li>
+            <li><strong>Correo electrónico:</strong> <a id="contacto-email" href="mailto:contacto@rosariodelaaurora.es">contacto@rosariodelaaurora.es</a></li>
+            <li><strong>Teléfono:</strong> <a id="contacto-telefono" href="tel:+34960000000">+34 960 00 00 00</a></li>
+          </ul>
+
+          <h3>Junta de Gobierno</h3>
+          <table class="tabla-junta">
+            <thead>
+              <tr>
+                <th>Cargo</th>
+                <th>Titular</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-junta-body"></tbody>
+          </table>
+        </div>
+
+        <form id="form-contacto" class="formulario-cofradia">
+          <h3>Contactar o Solicitar Alta de Cofrade</h3>
+
+          <div class="campo-form">
+            <label for="campo-nombre">Nombre y apellidos</label>
+            <input type="text" id="campo-nombre" required placeholder="Ej. María Carmen García">
+          </div>
+
+          <div class="campo-form">
+            <label for="campo-asunto">Motivo de la consulta</label>
+            <select id="campo-asunto">
+              <option value="Hacerme cofrade / hermano">Hacerme cofrade / hermano</option>
+              <option value="Información de horarios e itinerarios">Información de horarios e itinerarios</option>
+              <option value="Intención de oración para el Rosario">Intención de oración para el Rosario</option>
+              <option value="Aportar coplas, fotos o documentación histórica">Aportar coplas, fotos o documentación histórica</option>
+            </select>
+          </div>
+
+          <div class="campo-form">
+            <label for="campo-mensaje">Mensaje</label>
+            <textarea id="campo-mensaje" rows="5" required placeholder="Escribe aquí tu mensaje o consulta..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-azul">✉️ Enviar consulta por correo</button>
+          <p id="estado-envio" class="estado-envio" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie-grid">
+        <div>
+          <h4>Cofradía del Rosario de la Aurora</h4>
+          <p style="font-size: 0.92rem; line-height: 1.6;">
+            Dedicada al culto público de la Santísima Virgen María mediante el rezo y canto del Santo Rosario al despuntar el alba, manteniendo viva la herencia de los auroros de España e Hispanoamérica.
+          </p>
+        </div>
+        <div>
+          <h4>Secciones</h4>
+          <ul>
+            <li><a href="#convocatorias">Convocatorias y Cultos</a></li>
+            <li><a href="#rosario">Guía del Santo Rosario</a></li>
+            <li><a href="#cantos">Coplas y Ave-Marías</a></li>
+            <li><a href="#itinerarios">Horarios e Itinerarios</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Institución</h4>
+          <ul>
+            <li><a href="#historia">Historia desde 1886</a></li>
+            <li><a href="#galeria">Estampas y Heráldica</a></li>
+            <li><a href="#contacto">Junta de Gobierno</a></li>
+            <li><a href="#contacto">Hacerse Cofrade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pie-base">
+        <span>© Cofradía del Rosario de la Aurora · Todos los derechos reservados.</span>
+        <span>Ad Maiorem Dei Gloriam et Beatae Mariae Virginis</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
